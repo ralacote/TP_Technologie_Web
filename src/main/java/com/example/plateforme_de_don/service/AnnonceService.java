@@ -63,6 +63,10 @@ public class AnnonceService {
         return annonces.findAll(Specification.allOf(criteres), pageable);
     }
 
+    public List<Annonce> parDonneur(Utilisateur donneur) {
+        return annonces.findByDonneurId(donneur.getId());
+    }
+
     public Annonce parId(Long id) {
         return annonces.findById(id)
                 .orElseThrow(() -> new NotFoundException("Annonce " + id + " introuvable"));

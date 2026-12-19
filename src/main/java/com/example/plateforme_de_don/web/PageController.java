@@ -2,7 +2,9 @@ package com.example.plateforme_de_don.web;
 
 import com.example.plateforme_de_don.dto.AnnonceDto;
 import com.example.plateforme_de_don.dto.AnnonceInput;
+import com.example.plateforme_de_don.dto.LotInput;
 import com.example.plateforme_de_don.dto.MessageInput;
+import com.example.plateforme_de_don.dto.RechercheInput;
 import com.example.plateforme_de_don.dto.UtilisateurInput;
 import com.example.plateforme_de_don.mapper.AnnonceRepresentation;
 import com.example.plateforme_de_don.model.Annonce;
@@ -16,8 +18,10 @@ import com.example.plateforme_de_don.service.FavoriService;
 import com.example.plateforme_de_don.service.LotService;
 import com.example.plateforme_de_don.service.MessageService;
 import com.example.plateforme_de_don.service.PseudoDejaUtiliseException;
+import com.example.plateforme_de_don.service.RechercheService;
 import com.example.plateforme_de_don.service.UtilisateurService;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -45,16 +49,18 @@ public class PageController {
     private final FavoriService favoris;
     private final LotService lots;
     private final MessageService messages;
+    private final RechercheService recherches;
     private final AnnonceRepresentation representation;
 
     public PageController(AnnonceService annonces, UtilisateurService utilisateurs,
             FavoriService favoris, LotService lots, MessageService messages,
-            AnnonceRepresentation representation) {
+            RechercheService recherches, AnnonceRepresentation representation) {
         this.annonces = annonces;
         this.utilisateurs = utilisateurs;
         this.favoris = favoris;
         this.lots = lots;
         this.messages = messages;
+        this.recherches = recherches;
         this.representation = representation;
     }
 
@@ -176,7 +182,43 @@ public class PageController {
             Model model) {
         Utilisateur utilisateur = utilisateurs.parEmail(utilisateurConnecte.getUsername());
         model.addAttribute("lots", lots.liste(utilisateur));
+        model.addAttribute("disponibles", annonces.parDonneur(utilisateur).stream()
+                .filter(annonce -> annonce.getLot() == null).toList());
         return "lots";
+    }
+
+    @PostMapping("/mes-lots")
+    public String creeLot(@AuthenticationPrincipal UserDetails utilisateurConnecte,
+            @RequestParam String nom,
+            @RequestParam(required = false) List<Long> annonceIds) {
+        if (nom.isBlank() || annonceIds == null || annonceIds.isEmpty()) {
+            return "redirect:/mes-lots?erreur";
+        }
+        Utilisateur utilisateur = utilisateurs.parEmail(utilisateurConnecte.getUsername());
+        lots.cree(utilisateur, new LotInput(nom, new HashSet<>(annonceIds)));
+        return "redirect:/mes-lots";
+    }
+
+    @GetMapping("/mes-recherches")
+    public String mesRecherches(@AuthenticationPrincipal UserDetails utilisateurConnecte,
+            Model model) {
+        Utilisateur utilisateur = utilisateurs.parEmail(utilisateurConnecte.getUsername());
+        model.addAttribute("recherches", recherches.liste(utilisateur));
+        return "recherches";
+    }
+
+    @PostMapping("/mes-recherches")
+    public String sauvegardeRecherche(@AuthenticationPrincipal UserDetails utilisateurConnecte,
+            @RequestParam(required = false) String nom,
+            @RequestParam(required = false) String zone,
+            @RequestParam(required = false) String motCle,
+            @RequestParam(required = false) EtatObjet etat,
+            @RequestParam(required = false) ModeLivraison mode,
+            @RequestParam(defaultValue = "false") boolean notifications) {
+        Utilisateur utilisateur = utilisateurs.parEmail(utilisateurConnecte.getUsername());
+        recherches.cree(utilisateur,
+                new RechercheInput(nom, zone, motCle, etat, mode, notifications));
+        return "redirect:/mes-recherches";
     }
 
     /** Espace personnel : messages reçus et envoyés. */

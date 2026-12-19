@@ -148,6 +148,8 @@ class PageControllerTest {
                 .andExpect(status().isUnauthorized());
         mockMvc.perform(get("/mes-messages"))
                 .andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/mes-recherches"))
+                .andExpect(status().isUnauthorized());
         mockMvc.perform(get("/publier"))
                 .andExpect(status().isUnauthorized());
     }
@@ -184,5 +186,50 @@ class PageControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers
                         .containsString("/publier")));
+    }
+
+    @Test
+    void creationDunLotDepuisLaPage() throws Exception {
+        Utilisateur carole = creeUtilisateur("carole@test.fr", "carole");
+        Long chaise = creeAnnonce(carole, "Chaise pliante");
+        Long tabouret = creeAnnonce(carole, "Tabouret");
+
+        mockMvc.perform(get("/mes-lots").with(httpBasic("carole@test.fr", "motdepasse")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Tabouret")));
+
+        mockMvc.perform(post("/mes-lots").with(httpBasic("carole@test.fr", "motdepasse"))
+                        .param("nom", "Lot cuisine")
+                        .param("annonceIds", chaise.toString(), tabouret.toString()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/mes-lots"));
+
+        mockMvc.perform(get("/mes-lots").with(httpBasic("carole@test.fr", "motdepasse")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Lot cuisine")));
+
+        mockMvc.perform(post("/mes-lots").with(httpBasic("carole@test.fr", "motdepasse"))
+                        .param("nom", "Lot vide"))
+                .andExpect(redirectedUrl("/mes-lots?erreur"));
+    }
+
+    @Test
+    void sauvegardeDuneRechercheDepuisLaPage() throws Exception {
+        creeUtilisateur("david@test.fr", "david");
+
+        mockMvc.perform(post("/mes-recherches").with(httpBasic("david@test.fr", "motdepasse"))
+                        .param("nom", "Meubles a Lyon")
+                        .param("zone", "Lyon")
+                        .param("motCle", "")
+                        .param("etat", "")
+                        .param("mode", "MAIN_PROPRE")
+                        .param("notifications", "true"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/mes-recherches"));
+
+        mockMvc.perform(get("/mes-recherches").with(httpBasic("david@test.fr", "motdepasse")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Meubles a Lyon")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("zone=Lyon")));
     }
 }

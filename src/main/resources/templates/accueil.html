@@ -6,17 +6,27 @@
 <h1>Annonces à donner</h1>
 
 <form method="get" th:action="@{/}" class="recherche">
-    <input type="text" name="zone" placeholder="Zone géographique"/>
-    <input type="text" name="motCle" placeholder="Mot-clé"/>
+    <input type="text" name="zone" th:value="${param.zone}" placeholder="Zone géographique"/>
+    <input type="text" name="motCle" th:value="${param.motCle}" placeholder="Mot-clé"/>
     <select name="etat">
         <option value="">-- état --</option>
-        <option th:each="e : ${etats}" th:value="${e}" th:text="${e}"/>
+        <option th:each="e : ${etats}" th:value="${e}" th:text="${e}" th:selected="${param.etat != null and param.etat[0] == e.name()}"/>
     </select>
     <select name="mode">
         <option value="">-- livraison --</option>
-        <option th:each="m : ${modes}" th:value="${m}" th:text="${m}"/>
+        <option th:each="m : ${modes}" th:value="${m}" th:text="${m}" th:selected="${param.mode != null and param.mode[0] == m.name()}"/>
     </select>
     <button type="submit">Rechercher</button>
+</form>
+
+<form method="post" th:action="@{/mes-recherches}" class="recherche" th:if="${authentifie}">
+    <input type="hidden" name="zone" th:value="${param.zone}"/>
+    <input type="hidden" name="motCle" th:value="${param.motCle}"/>
+    <input type="hidden" name="etat" th:value="${param.etat}"/>
+    <input type="hidden" name="mode" th:value="${param.mode}"/>
+    <input type="text" name="nom" placeholder="Nom de la recherche"/>
+    <label><input type="checkbox" name="notifications" value="true" checked/> M'avertir des nouvelles annonces</label>
+    <button type="submit">Sauvegarder cette recherche</button>
 </form>
 
 <ul class="annonces">

@@ -15,5 +15,20 @@
     </ul>
 </div>
 <p th:if="${#lists.isEmpty(lots)}">Aucun lot pour le moment.</p>
+
+<h2>Créer un lot</h2>
+<form method="post" th:action="@{/mes-lots}" class="formulaire" th:unless="${#lists.isEmpty(disponibles)}">
+    <label>Nom du lot
+        <input type="text" name="nom" required maxlength="200"/>
+    </label>
+    <p>Annonces à regrouper :</p>
+    <label th:each="a : ${disponibles}" class="choix">
+        <input type="checkbox" name="annonceIds" th:value="${a.id}"/>
+        <span th:text="${a.titre}">titre</span>
+    </label>
+    <button type="submit">Créer le lot</button>
+</form>
+<p th:if="${#lists.isEmpty(disponibles)}">Aucune annonce disponible pour un nouveau lot.</p>
+<p class="erreur" th:if="${param.erreur}">Donnez un nom et choisissez au moins une annonce.</p>
 </body>
 </html>
