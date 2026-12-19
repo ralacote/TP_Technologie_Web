@@ -1,55 +1,177 @@
+:root {
+    --vert: #2e7d5b;
+    --vert-fonce: #23634a;
+    --fond: #f4f6f5;
+    --bordure: #dfe5e2;
+    --texte: #222;
+    --gris: #666;
+}
+
 body {
-    font-family: sans-serif;
-    margin: 2rem auto;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--texte);
+    background: var(--fond);
+    line-height: 1.5;
+    margin: 0 auto;
     max-width: 60rem;
-    padding: 0 1rem;
+    padding: 0 1rem 3rem;
 }
 
 nav {
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 0.5rem;
-    margin-bottom: 1.5rem;
+    background: var(--vert);
+    border-radius: 0 0 8px 8px;
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 2rem;
 }
 
 nav a {
-    margin-right: 1rem;
+    color: #fff;
+    margin-right: 1.2rem;
     text-decoration: none;
-    color: #0645ad;
+    font-weight: 500;
 }
 
 nav a:hover {
     text-decoration: underline;
 }
 
-.recherche input, .recherche select, .recherche button {
-    margin-right: 0.5rem;
-    padding: 0.25rem;
+h1 {
+    font-size: 1.7rem;
+    margin: 0 0 1rem;
 }
 
-.annonces li, .messages li {
-    margin-bottom: 0.5rem;
+h2 {
+    font-size: 1.25rem;
+    margin-top: 2rem;
+}
+
+a {
+    color: var(--vert-fonce);
+}
+
+input, select, textarea, button {
+    font: inherit;
+    font-size: 0.95rem;
+}
+
+input[type=text], input[type=email], input[type=password], select, textarea {
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    padding: 0.45rem 0.6rem;
+    background: #fff;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--vert);
+    border-color: transparent;
+}
+
+button {
+    background: var(--vert);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--vert-fonce);
+}
+
+form {
+    margin-bottom: 1rem;
+}
+
+.recherche {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 0.8rem;
+}
+
+.recherche label {
+    font-size: 0.9rem;
+    color: var(--gris);
+}
+
+.annonces, .messages {
+    list-style: none;
+    padding: 0;
+}
+
+.annonces li, .messages li, .lot, .details {
+    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.6rem;
+}
+
+.annonces li a {
+    text-decoration: none;
+}
+
+.annonces li a:hover {
+    text-decoration: underline;
+}
+
+.details {
+    list-style: none;
 }
 
 .details li {
     margin-bottom: 0.25rem;
 }
 
+.formulaire {
+    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 1.2rem;
+    max-width: 32rem;
+}
+
 .formulaire label {
     display: block;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.9rem;
+    font-weight: 500;
 }
 
 .formulaire input, .formulaire select, .formulaire textarea {
     display: block;
-    margin-top: 0.25rem;
-    padding: 0.25rem;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 0.3rem;
 }
 
-.lot {
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    padding: 0.5rem 1rem;
-    margin-bottom: 1rem;
+.formulaire .choix {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: normal;
+    margin-bottom: 0.4rem;
+}
+
+.formulaire .choix input {
+    width: auto;
+    margin: 0;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    max-width: 36rem;
+    box-sizing: border-box;
+    margin-bottom: 0.5rem;
+}
+
+.lot h2 {
+    margin-top: 0.3rem;
 }
 
 .erreur {
@@ -57,6 +179,6 @@ nav a:hover {
 }
 
 .note {
-    color: #555;
+    color: var(--gris);
     font-size: 0.9rem;
 }
