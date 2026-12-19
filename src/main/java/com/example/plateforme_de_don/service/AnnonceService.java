@@ -38,7 +38,6 @@ public class AnnonceService {
         return annonces.findAll(pageable);
     }
 
-    /** Recherche d'annonces avec filtres combinables (zone, mot-clé, état, mode, texte). */
     public Page<Annonce> recherche(String zone, String motCle, EtatObjet etat,
             ModeLivraison mode, String texte, Pageable pageable) {
         List<Specification<Annonce>> criteres = new ArrayList<>();
@@ -77,7 +76,6 @@ public class AnnonceService {
         applique(annonce, input);
         annonce.setDonneur(donneur);
         Annonce enregistree = annonces.save(annonce);
-        // notifie les recherches sauvegardées correspondantes (aspect désactivable)
         notifications.notifieNouvelleAnnonce(enregistree);
         return enregistree;
     }
@@ -95,7 +93,6 @@ public class AnnonceService {
         annonces.delete(annonce);
     }
 
-    /** Seul le donneur peut modifier ou supprimer son annonce. */
     private void verifieProprietaire(Annonce annonce, Utilisateur utilisateur) {
         if (!annonce.getDonneur().getId().equals(utilisateur.getId())) {
             throw new NonProprietaireException(

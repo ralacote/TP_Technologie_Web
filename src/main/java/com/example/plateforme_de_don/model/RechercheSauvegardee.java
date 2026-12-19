@@ -15,11 +15,6 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.Locale;
 
-/**
- * Recherche sauvegardée par un utilisateur enregistré, avec ses critères de
- * filtrage. Une notification est envoyée lors de l'apparition de nouvelles
- * annonces correspondantes, si activée.
- */
 @Entity
 @Table(name = "recherches_sauvegardees")
 public class RechercheSauvegardee {
@@ -50,7 +45,6 @@ public class RechercheSauvegardee {
     @JoinColumn(name = "proprietaire_id")
     private Utilisateur proprietaire;
 
-    /** Correspond aux critères de la recherche sauvegardée ? */
     public boolean correspondA(Annonce annonce) {
         if (zoneGeographique != null && !zoneGeographique.isBlank()) {
             if (annonce.getZoneGeographique() == null
@@ -75,7 +69,6 @@ public class RechercheSauvegardee {
         return true;
     }
 
-    /** « main propre » et « envoi » incluent aussi les annonces acceptant les deux. */
     private boolean livrableSelon(ModeLivraison modeDeLAnnonce) {
         if (modeLivraison == ModeLivraison.LES_DEUX) {
             return modeDeLAnnonce == ModeLivraison.LES_DEUX;

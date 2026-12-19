@@ -62,7 +62,6 @@ class FavoriControllerTest {
         Utilisateur alice = creeUtilisateur("alice@test.fr", "alice");
         Long annonceId = creeAnnonce(alice, "Vélo");
 
-        // POST -> 201
         mockMvc.perform(post("/favoris")
                         .with(httpBasic("alice@test.fr", "motdepasse"))
                         .contentType(MediaType.APPLICATION_JSON)
@@ -70,19 +69,16 @@ class FavoriControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.titre").value("Vélo"));
 
-        // GET -> l'annonce est dans les favoris
         mockMvc.perform(get("/favoris").with(httpBasic("alice@test.fr", "motdepasse")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$._embedded.annonces[0].titre").value("Vélo"));
 
-        // doublon -> 409
         mockMvc.perform(post("/favoris")
                         .with(httpBasic("alice@test.fr", "motdepasse"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(mapper.writeValueAsString(new FavoriInput(annonceId))))
                 .andExpect(status().isConflict());
 
-        // DELETE -> 204 puis liste vide
         mockMvc.perform(delete("/favoris/{annonceId}", annonceId)
                         .with(httpBasic("alice@test.fr", "motdepasse")))
                 .andExpect(status().isNoContent());

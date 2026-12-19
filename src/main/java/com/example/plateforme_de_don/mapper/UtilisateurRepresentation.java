@@ -9,9 +9,6 @@ import org.springframework.hateoas.server.RepresentationModelAssembler;
 import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.stereotype.Component;
 
-/**
- * Construit la représentation hypermédia d'un utilisateur (lien self).
- */
 @Component
 public class UtilisateurRepresentation
         implements RepresentationModelAssembler<Utilisateur, EntityModel<UtilisateurDto>> {

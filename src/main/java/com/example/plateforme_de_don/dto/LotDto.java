@@ -5,7 +5,6 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import org.springframework.hateoas.server.core.Relation;
 
-/** Représentation d'un lot exposée par l'API. */
 @Relation(collectionRelation = "lots", itemRelation = "lot")
 public record LotDto(
         Long id,

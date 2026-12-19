@@ -12,9 +12,6 @@ import org.springframework.hateoas.server.RepresentationModelAssembler;
 import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.stereotype.Component;
 
-/**
- * Construit la représentation hypermédia d'une annonce (liens self et collection).
- */
 @Component
 public class AnnonceRepresentation implements RepresentationModelAssembler<Annonce, EntityModel<AnnonceDto>> {
 

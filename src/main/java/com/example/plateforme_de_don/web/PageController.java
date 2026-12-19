@@ -36,11 +36,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-/**
- * Interface Web simple (HTML, rendu côte serveur) : pages consultables dans un
- * navigateur, réutilisant les mêmes services que l'API REST. Les chemins sont
- * distincts de ceux de l'API pour ne pas interférer avec elle.
- */
 @Controller
 public class PageController {
 
@@ -64,13 +59,11 @@ public class PageController {
         this.representation = representation;
     }
 
-    /** Visiteur connecté ? (affiché dans la navigation des pages) */
     @ModelAttribute("authentifie")
     public boolean authentifie(@AuthenticationPrincipal UserDetails utilisateurConnecte) {
         return utilisateurConnecte != null;
     }
 
-    /** Accueil : liste des annonces avec filtres de recherche (page publique). */
     @GetMapping("/")
     public String accueil(@RequestParam(required = false) String zone,
             @RequestParam(required = false) String motCle,
@@ -86,7 +79,6 @@ public class PageController {
         return "accueil";
     }
 
-    /** Détail d'une annonce (page publique). */
     @GetMapping("/annonce/{id}")
     public String detail(@PathVariable Long id, Model model) {
         Annonce annonce = annonces.parId(id);
@@ -94,7 +86,6 @@ public class PageController {
         return "annonce";
     }
 
-    /** Mise en favori depuis la page de détail (redirige vers la même page). */
     @PostMapping("/annonce/{id}/favori")
     public String ajouteFavori(@AuthenticationPrincipal UserDetails utilisateurConnecte,
             @PathVariable Long id) {
@@ -102,12 +93,10 @@ public class PageController {
         try {
             favoris.ajoute(utilisateur, id);
         } catch (FavoriDejaExistantException e) {
-            // déjà en favori : on retourne simplement à la page de l'annonce
         }
         return "redirect:/annonce/" + id;
     }
 
-    /** Message au donneur envoyé depuis la page de détail. */
     @PostMapping("/annonce/{id}/message")
     public String envoieMessage(@AuthenticationPrincipal UserDetails utilisateurConnecte,
             @PathVariable Long id, @RequestParam String contenu) {
@@ -120,7 +109,6 @@ public class PageController {
         return "redirect:/annonce/" + id;
     }
 
-    /** Formulaire de publication d'une annonce (utilisateur authentifié). */
     @GetMapping("/publier")
     public String formulairePublication(Model model) {
         model.addAttribute("etats", EtatObjet.values());
@@ -128,7 +116,6 @@ public class PageController {
         return "publier";
     }
 
-    /** Création d'une annonce depuis le formulaire web. */
     @PostMapping("/publier")
     public String publie(@AuthenticationPrincipal UserDetails utilisateurConnecte,
             @RequestParam String titre, @RequestParam String description,
@@ -145,13 +132,11 @@ public class PageController {
         return "redirect:/annonce/" + annonce.getId();
     }
 
-    /** Formulaire d'inscription (page publique). */
     @GetMapping("/inscription")
     public String formulaireInscription() {
         return "inscription";
     }
 
-    /** Inscription depuis le formulaire web (retour à l'accueil si OK). */
     @PostMapping("/inscription")
     public String inscris(@RequestParam String email, @RequestParam String pseudo,
             @RequestParam String motDePasse) {
@@ -165,7 +150,6 @@ public class PageController {
         return "redirect:/";
     }
 
-    /** Espace personnel : annonces favorites de l'utilisateur connecté. */
     @GetMapping("/mes-favoris")
     public String mesFavoris(@AuthenticationPrincipal UserDetails utilisateurConnecte,
             Model model) {
@@ -176,7 +160,6 @@ public class PageController {
         return "favoris";
     }
 
-    /** Espace personnel : lots de l'utilisateur connecté. */
     @GetMapping("/mes-lots")
     public String mesLots(@AuthenticationPrincipal UserDetails utilisateurConnecte,
             Model model) {
@@ -221,7 +204,6 @@ public class PageController {
         return "redirect:/mes-recherches";
     }
 
-    /** Espace personnel : messages reçus et envoyés. */
     @GetMapping("/mes-messages")
     public String mesMessages(@AuthenticationPrincipal UserDetails utilisateurConnecte,
             Model model) {

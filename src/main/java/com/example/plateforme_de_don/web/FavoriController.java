@@ -22,10 +22,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Ressource REST des favoris de l'utilisateur connecté : les annonces
- * favorites sont exposées via leur représentation habituelle.
- */
 @RestController
 @RequestMapping("/favoris")
 public class FavoriController {

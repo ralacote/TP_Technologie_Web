@@ -22,10 +22,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Ressource REST des lots de l'utilisateur connecté : regroupement d'annonces
- * du même donneur pour une transaction groupée.
- */
 @RestController
 @RequestMapping("/lots")
 public class LotController {

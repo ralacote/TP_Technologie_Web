@@ -18,7 +18,6 @@ public class RechercheService {
         this.recherches = recherches;
     }
 
-    /** Sauvegarde une recherche pour l'utilisateur connecté. */
     public RechercheSauvegardee cree(Utilisateur proprietaire, RechercheInput input) {
         RechercheSauvegardee recherche = new RechercheSauvegardee();
         applique(recherche, input);

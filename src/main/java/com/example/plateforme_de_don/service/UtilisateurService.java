@@ -20,7 +20,6 @@ public class UtilisateurService {
         this.encodeurMotsDePasse = encodeurMotsDePasse;
     }
 
-    /** Inscription d'une personne utilisatrice (mot de passe encodé en BCrypt). */
     public Utilisateur cree(UtilisateurInput input) {
         if (utilisateurs.existsByEmail(input.email())) {
             throw new EmailDejaUtiliseException("Email déjà utilisé : " + input.email());
@@ -40,7 +39,6 @@ public class UtilisateurService {
                 .orElseThrow(() -> new NotFoundException("Utilisateur " + id + " introuvable"));
     }
 
-    /** Recherche par email (identifiant de connexion). */
     public Utilisateur parEmail(String email) {
         return utilisateurs.findByEmail(email)
                 .orElseThrow(() -> new NotFoundException("Utilisateur " + email + " introuvable"));

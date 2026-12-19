@@ -10,11 +10,6 @@ import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
-/**
- * Notifie par e-mail les utilisateurs dont une recherche sauvegardée (avec
- * notifications actives) correspond à une nouvelle annonce. L'envoi peut être
- * désactivé globalement (app.notifications.email-active) et par recherche.
- */
 @Service
 public class NotificationService {
 
@@ -32,7 +27,6 @@ public class NotificationService {
         this.emailsActifs = emailsActifs;
     }
 
-    /** Appelé à la création d'une annonce : notifie les recherches correspondantes. */
     public void notifieNouvelleAnnonce(Annonce annonce) {
         if (!emailsActifs) {
             return;
@@ -50,8 +44,8 @@ public class NotificationService {
         try {
             SimpleMailMessage mail = new SimpleMailMessage();
             mail.setTo(recherche.getProprietaire().getEmail());
-            mail.setSubject("Nouvelle annonce correspondant à votre recherche « "
-                    + (recherche.getNom() == null ? recherche.getId() : recherche.getNom()) + " »");
+            mail.setSubject("Nouvelle annonce correspondant à votre recherche \""
+                    + (recherche.getNom() == null ? recherche.getId() : recherche.getNom()) + "\"");
             mail.setText("Une nouvelle annonce correspond à votre recherche sauvegardée :\n\n"
                     + annonce.getTitre() + " (" + annonce.getEtat() + ")\n"
                     + (annonce.getZoneGeographique() == null ? "" : "Zone : "
@@ -59,7 +53,6 @@ public class NotificationService {
                     + "\n" + annonce.getDescription());
             envoiDeMails.send(mail);
         } catch (Exception e) {
-            // la notification ne doit jamais bloquer la création de l'annonce
             log.warn("Notification non envoyée à {} : {}", recherche.getProprietaire().getEmail(),
                     e.getMessage());
         }

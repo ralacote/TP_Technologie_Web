@@ -9,9 +9,6 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import java.time.Instant;
 
-/**
- * Personne utilisatrice enregistrée sur la plateforme.
- */
 @Entity
 @Table(name = "utilisateurs")
 public class Utilisateur {

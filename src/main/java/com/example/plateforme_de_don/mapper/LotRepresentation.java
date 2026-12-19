@@ -12,9 +12,6 @@ import org.springframework.hateoas.server.RepresentationModelAssembler;
 import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.stereotype.Component;
 
-/**
- * Construit la représentation hypermédia d'un lot (avec les annonces regroupées).
- */
 @Component
 public class LotRepresentation
         implements RepresentationModelAssembler<Lot, EntityModel<LotDto>> {

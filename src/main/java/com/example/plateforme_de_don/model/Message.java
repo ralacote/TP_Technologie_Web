@@ -12,10 +12,6 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import java.time.Instant;
 
-/**
- * Message de la messagerie interne, échangé entre deux utilisateurs
- * à propos d'une annonce afin de mettre au point le don.
- */
 @Entity
 @Table(name = "messages")
 public class Message {

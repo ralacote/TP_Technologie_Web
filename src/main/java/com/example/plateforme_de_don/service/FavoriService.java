@@ -21,7 +21,6 @@ public class FavoriService {
         this.annonces = annonces;
     }
 
-    /** Ajoute une annonce aux favoris de l'utilisateur connecté. */
     public Favori ajoute(Utilisateur utilisateur, Long annonceId) {
         if (favoris.existsByUtilisateurIdAndAnnonceId(utilisateur.getId(), annonceId)) {
             throw new FavoriDejaExistantException(

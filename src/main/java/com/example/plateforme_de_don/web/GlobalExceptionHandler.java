@@ -13,9 +13,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-/**
- * Traduit les exceptions en réponses Problem Details (RFC 7807).
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

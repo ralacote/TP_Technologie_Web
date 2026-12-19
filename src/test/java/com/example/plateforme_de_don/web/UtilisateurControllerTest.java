@@ -49,7 +49,6 @@ class UtilisateurControllerTest {
                 .andExpect(jsonPath("$.email").value("bob@test.fr"))
                 .andExpect(jsonPath("$.pseudo").value("bob"))
                 .andExpect(jsonPath("$.dateInscription").exists())
-                // le mot de passe ne doit jamais apparaître dans la représentation
                 .andExpect(jsonPath("$.motDePasse").doesNotExist())
                 .andExpect(jsonPath("$._links.self.href").exists())
                 .andReturn();
@@ -85,7 +84,6 @@ class UtilisateurControllerTest {
                         .content(objectMapper.writeValueAsString(premier)))
                 .andExpect(status().isCreated());
 
-        // même pseudo, autre email -> conflit
         UtilisateurInput autre = new UtilisateurInput("autre@test.fr", "frank", "motdepasse");
         mockMvc.perform(post("/utilisateurs")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -121,9 +119,7 @@ class UtilisateurControllerTest {
                 .andExpect(status().isCreated());
 
         Utilisateur utilisateur = utilisateurs.findByEmail("dave@test.fr").orElseThrow();
-        // le mot de passe en clair n'est jamais stocké
         assertThat(utilisateur.getMotDePasse()).isNotEqualTo("motdepasse");
-        // il est vérifiable par l'encodeur BCrypt
         assertThat(encodeurMotsDePasse.matches("motdepasse", utilisateur.getMotDePasse())).isTrue();
     }
 
@@ -138,29 +134,22 @@ class UtilisateurControllerTest {
         String location = creation.getResponse().getHeader("Location");
         Long id = Long.valueOf(location.substring(location.lastIndexOf('/') + 1));
 
-        // identifiants corrects -> consultation OK
         mockMvc.perform(get("/utilisateurs/{id}", id)
                         .with(httpBasic("eve@test.fr", "motdepasse")))
                 .andExpect(status().isOk());
 
-        // le pseudo est aussi accepté comme identifiant de connexion
         mockMvc.perform(get("/utilisateurs/{id}", id)
                         .with(httpBasic("eve", "motdepasse")))
                 .andExpect(status().isOk());
 
-        // identifiants invalides sur une page publique : la consultation reste
-        // accessible en anonyme (sinon la boîte de connexion du navigateur
-        // s'afficherait en boucle dès l'ouverture du site)
         mockMvc.perform(get("/utilisateurs/{id}", id)
                         .with(httpBasic("eve@test.fr", "mauvais")))
                 .andExpect(status().isOk());
 
-        // identifiants invalides sur une écriture protégée -> 401
         mockMvc.perform(post("/annonces")
                         .with(httpBasic("eve@test.fr", "mauvais")))
                 .andExpect(status().isUnauthorized());
 
-        // utilisateur inconnu sur une écriture protégée -> 401
         mockMvc.perform(post("/annonces")
                         .with(httpBasic("inconnu@test.fr", "motdepasse")))
                 .andExpect(status().isUnauthorized());

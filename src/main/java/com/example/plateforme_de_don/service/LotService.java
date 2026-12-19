@@ -22,7 +22,6 @@ public class LotService {
         this.annonces = annonces;
     }
 
-    /** Crée un lot regroupant des annonces du même donneur (le propriétaire). */
     public Lot cree(Utilisateur proprietaire, LotInput input) {
         Lot lot = new Lot();
         lot.setNom(input.nom());
@@ -49,12 +48,10 @@ public class LotService {
 
     public void supprime(Utilisateur utilisateur, Long id) {
         Lot lot = parId(utilisateur, id);
-        // détache les annonces du lot avant sa suppression
         lot.getAnnonces().forEach(annonce -> annonce.setLot(null));
         lots.delete(lot);
     }
 
-    /** L'annonce doit exister et appartenir au propriétaire du lot. */
     private Annonce annonceDuProprietaire(Utilisateur proprietaire, Long annonceId) {
         Annonce annonce = annonces.findById(annonceId)
                 .orElseThrow(() -> new NotFoundException("Annonce " + annonceId + " introuvable"));

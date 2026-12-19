@@ -7,9 +7,6 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import org.springframework.hateoas.server.core.Relation;
 
-/**
- * Représentation d'une annonce exposée par l'API.
- */
 @Relation(collectionRelation = "annonces", itemRelation = "annonce")
 public record AnnonceDto(
         Long id,

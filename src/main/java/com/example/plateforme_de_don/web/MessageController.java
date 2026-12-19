@@ -22,10 +22,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Ressource REST de la messagerie interne de l'utilisateur connecté :
- * messages échangés à propos d'une annonce pour mettre au point le don.
- */
 @RestController
 @RequestMapping("/messages")
 public class MessageController {

@@ -72,11 +72,9 @@ class AnnonceControllerTest {
 
     @Test
     void cycleDeVieCompletDUneAnnonce() throws Exception {
-        // alice existe dans la base pour l'authentification HTTP Basic
         donneur();
         var alice = SecurityMockMvcRequestPostProcessors.httpBasic("alice@test.fr", "motdepasse");
 
-        // POST -> 201 + Location + liens HAL
         MvcResult creation = mockMvc.perform(post("/annonces")
                         .with(alice)
                         .contentType(MediaType.APPLICATION_JSON)
@@ -90,18 +88,15 @@ class AnnonceControllerTest {
         String location = creation.getResponse().getHeader("Location");
         Long id = Long.valueOf(location.substring(location.lastIndexOf('/') + 1));
 
-        // GET collection -> 200, annonce présente dans _embedded.annonces
         mockMvc.perform(get("/annonces"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$._embedded.annonces[0].titre").value("Vélo de ville"))
                 .andExpect(jsonPath("$.page.totalElements").value(1));
 
-        // GET detail -> 200
         mockMvc.perform(get("/annonces/{id}", id))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.description").value("Vélo en bon état, peu servi"));
 
-        // PUT -> 200 avec modifications
         AnnonceInput modifiee = new AnnonceInput("Vélo de ville électrique", "Assistant ajouté",
                 EtatObjet.TRES_BON_ETAT, ModeLivraison.MAIN_PROPRE, "Clermont-Ferrand",
                 Set.of("vélo"));
@@ -114,7 +109,6 @@ class AnnonceControllerTest {
                 .andExpect(jsonPath("$.etat").value("TRES_BON_ETAT"))
                 .andExpect(jsonPath("$.motCles.length()").value(1));
 
-        // DELETE -> 204 puis GET -> 404
         mockMvc.perform(delete("/annonces/{id}", id).with(alice)).andExpect(status().isNoContent());
         mockMvc.perform(get("/annonces/{id}", id)).andExpect(status().isNotFound());
     }
@@ -170,7 +164,6 @@ class AnnonceControllerTest {
 
         Long id = annonces.cree(alice, inputValide()).getId();
 
-        // bob tente de modifier l'annonce d'alice
         AnnonceInput modifiee = new AnnonceInput("Annonce piratée", "Ne devrait pas passer",
                 EtatObjet.NEUF, ModeLivraison.ENVOI, "Paris", null);
         mockMvc.perform(put("/annonces/{id}", id)
@@ -181,11 +174,9 @@ class AnnonceControllerTest {
                 .andExpect(jsonPath("$.detail")
                         .value("Seul le donneur de l'annonce peut effectuer cette opération"));
 
-        // bob tente de supprimer l'annonce d'alice
         mockMvc.perform(delete("/annonces/{id}", id).with(bob))
                 .andExpect(status().isForbidden());
 
-        // l'annonce est intacte
         mockMvc.perform(get("/annonces/{id}", id))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.titre").value("Vélo de ville"));
@@ -243,7 +234,6 @@ class AnnonceControllerTest {
         creeAnnonce(donneur, "Vaisselle", "Au choix", EtatObjet.BON_ETAT,
                 ModeLivraison.LES_DEUX, "Lyon", null);
 
-        // « main propre » inclut les annonces acceptant les deux modes
         mockMvc.perform(get("/annonces").param("mode", "MAIN_PROPRE"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.page.totalElements").value(2));
@@ -261,8 +251,6 @@ class AnnonceControllerTest {
         creeAnnonce(donneur, "Casque", "Pour protections diverses", EtatObjet.SATISFAISANT,
                 ModeLivraison.ENVOI, "Paris", null);
 
-        // « vélo » est dans le titre de l'une et la description de l'autre ? non :
-        // ici un seul résultat attendu (titre), le casque ne contient pas « vélo »
         mockMvc.perform(get("/annonces").param("q", "vélo"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.page.totalElements").value(1))

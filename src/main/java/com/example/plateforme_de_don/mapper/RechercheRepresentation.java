@@ -9,10 +9,6 @@ import org.springframework.hateoas.server.RepresentationModelAssembler;
 import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.stereotype.Component;
 
-/**
- * Construit la représentation hypermédia d'une recherche sauvegardée
- * (liens self et résultats).
- */
 @Component
 public class RechercheRepresentation
         implements RepresentationModelAssembler<RechercheSauvegardee, EntityModel<RechercheDto>> {

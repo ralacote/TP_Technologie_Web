@@ -15,9 +15,6 @@ import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * Lot d'objets d'une même personne, pour une transaction groupée.
- */
 @Entity
 @Table(name = "lots")
 public class Lot {

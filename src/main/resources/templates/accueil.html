@@ -32,9 +32,9 @@
 <ul class="annonces">
     <li th:each="a : ${annonces}">
         <a th:href="@{'/annonce/' + ${a.id}}"><strong th:text="${a.titre}">titre</strong></a>
-        — <span th:text="${a.etat}">état</span>
-        — <span th:text="${a.zoneGeographique}">zone</span>
-        — <span th:text="${a.donneur}">donneur</span>
+        - <span th:text="${a.etat}">état</span>
+        - <span th:text="${a.zoneGeographique}">zone</span>
+        - <span th:text="${a.donneur}">donneur</span>
     </li>
 </ul>
 <p th:if="${#lists.isEmpty(annonces)}">Aucune annonce ne correspond à la recherche.</p>

@@ -31,10 +31,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Ressource REST des recherches sauvegardées de l'utilisateur connecté :
- * réservées aux personnes enregistrées, avec exécution des critères.
- */
 @RestController
 @RequestMapping("/recherches")
 public class RechercheController {
@@ -89,7 +85,6 @@ public class RechercheController {
         return ResponseEntity.noContent().build();
     }
 
-    /** Exécute la recherche sauvegardée : retourne les annonces correspondantes. */
     @GetMapping("/{id}/resultats")
     public PagedModel<EntityModel<AnnonceDto>> resultats(
             @AuthenticationPrincipal UserDetails utilisateurConnecte, @PathVariable Long id,

@@ -15,9 +15,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Ressource REST des utilisateurs : inscription et consultation de profil.
- */
 @RestController
 @RequestMapping("/utilisateurs")
 public class UtilisateurController {

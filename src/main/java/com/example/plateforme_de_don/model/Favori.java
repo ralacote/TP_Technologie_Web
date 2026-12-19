@@ -13,9 +13,6 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.Instant;
 
-/**
- * Annonce mise en favori par un utilisateur.
- */
 @Entity
 @Table(name = "favoris",
         uniqueConstraints = @UniqueConstraint(columnNames = {"utilisateur_id", "annonce_id"}))

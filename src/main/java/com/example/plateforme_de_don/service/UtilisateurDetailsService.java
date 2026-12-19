@@ -8,10 +8,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-/**
- * Charge les utilisateurs depuis la base pour l'authentification HTTP Basic
- * (identifiant de connexion = email ou pseudo).
- */
 @Service
 public class UtilisateurDetailsService implements UserDetailsService {
 

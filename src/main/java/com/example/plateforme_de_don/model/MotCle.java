@@ -7,9 +7,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/**
- * Mot-clé associé aux annonces, utilisé pour les recherches et filtres.
- */
 @Entity
 @Table(name = "mot_cles")
 public class MotCle {

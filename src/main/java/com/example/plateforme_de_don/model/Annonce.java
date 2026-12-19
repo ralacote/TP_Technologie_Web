@@ -18,10 +18,6 @@ import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * Annonce de don d'objet : titre, description, état, date de publication,
- * zone géographique, mode de livraison et mots-clés.
- */
 @Entity
 @Table(name = "annonces")
 public class Annonce {

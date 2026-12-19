@@ -31,9 +31,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Ressource REST des annonces : CRUD complet, JSON et HAL via négociation de contenu.
- */
 @RestController
 @RequestMapping("/annonces")
 public class AnnonceController {

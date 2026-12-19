@@ -10,11 +10,11 @@
         <a th:href="@{/(zone=${r.zoneGeographique},motCle=${r.motCle},etat=${r.etat},mode=${r.modeLivraison})}">
             <strong th:text="${#strings.isEmpty(r.nom)} ? 'Recherche sans nom' : ${r.nom}">nom</strong>
         </a>
-        — <span th:text="${#strings.isEmpty(r.zoneGeographique)} ? 'toutes zones' : ${r.zoneGeographique}">zone</span>
-        — <span th:text="${#strings.isEmpty(r.motCle)} ? 'tous mots-clés' : ${r.motCle}">mot-clé</span>
-        — <span th:text="${r.etat} ?: 'tout état'">état</span>
-        — <span th:text="${r.modeLivraison} ?: 'toute livraison'">mode</span>
-        — <em th:text="${r.notificationsActives} ? 'notifications activées' : 'sans notification'">notif</em>
+        - <span th:text="${#strings.isEmpty(r.zoneGeographique)} ? 'toutes zones' : ${r.zoneGeographique}">zone</span>
+        - <span th:text="${#strings.isEmpty(r.motCle)} ? 'tous mots-clés' : ${r.motCle}">mot-clé</span>
+        - <span th:text="${r.etat} ?: 'tout état'">état</span>
+        - <span th:text="${r.modeLivraison} ?: 'toute livraison'">mode</span>
+        - <em th:text="${r.notificationsActives} ? 'notifications activées' : 'sans notification'">notif</em>
     </li>
 </ul>
 <p th:if="${#lists.isEmpty(recherches)}">Aucune recherche sauvegardée. Lancez une recherche depuis la page des annonces pour l'enregistrer.</p>

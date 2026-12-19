@@ -21,11 +21,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Test du service de notification : les recherches sauvegardées (avec
- * notifications actives) correspondant à une nouvelle annonce déclenchent
- * un e-mail. JavaMailSender est simulé : aucun envoi réel.
- */
 @SpringBootTest
 @Transactional
 class NotificationServiceTest {
@@ -58,12 +53,10 @@ class NotificationServiceTest {
         Utilisateur bob = creeUtilisateur("bob@test.fr", "bob");
         Utilisateur alice = creeUtilisateur("alice@test.fr", "alice");
 
-        // bob sauvegarde une recherche avec notifications actives
         RechercheInput criteres = new RechercheInput("Vélos à Paris", "Paris", "velo",
                 null, null, true);
         RechercheSauvegardee recherche = recherches.cree(bob, criteres);
 
-        // alice publie une annonce correspondante
         annonces.cree(alice, new AnnonceInput("Vélo de ville", "Très bon état",
                 EtatObjet.BON_ETAT, ModeLivraison.ENVOI, "Paris", Set.of("velo")));
 
@@ -75,12 +68,10 @@ class NotificationServiceTest {
         Utilisateur bob = creeUtilisateur("bob@test.fr", "bob");
         Utilisateur alice = creeUtilisateur("alice@test.fr", "alice");
 
-        // recherche sur Paris uniquement
         RechercheInput criteres = new RechercheInput("Vélos à Paris", "Paris", "velo",
                 null, null, true);
         recherches.cree(bob, criteres);
 
-        // annonce publiée à Lyon : ne correspond pas
         annonces.cree(alice, new AnnonceInput("Vélo de ville", "Très bon état",
                 EtatObjet.BON_ETAT, ModeLivraison.ENVOI, "Lyon", Set.of("velo")));
 
@@ -91,7 +82,6 @@ class NotificationServiceTest {
     void laRechercheDuDonneurLuiMemeNeDeclenchePasDEmail() {
         Utilisateur bob = creeUtilisateur("bob@test.fr", "bob");
 
-        // bob sauvegarde une recherche puis publie lui-même l'annonce
         RechercheInput criteres = new RechercheInput("Vélos à Paris", "Paris", "velo",
                 null, null, true);
         recherches.cree(bob, criteres);

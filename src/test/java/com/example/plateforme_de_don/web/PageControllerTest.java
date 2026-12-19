@@ -22,10 +22,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Tests de l'interface Web simple (HTML, rendu côte serveur) : les pages
- * publiques et les formulaires (inscription, publication, favori, message).
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
@@ -61,12 +57,10 @@ class PageControllerTest {
         Utilisateur alice = creeUtilisateur("alice@test.fr", "alice");
         Long id = creeAnnonce(alice, "Vélo de ville");
 
-        // l'accueil liste les annonces
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Vélo de ville")));
 
-        // la page de détail affiche les informations de l'annonce
         mockMvc.perform(get("/annonce/{id}", id))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers
@@ -75,11 +69,9 @@ class PageControllerTest {
 
     @Test
     void inscriptionDepuisLeFormulaireWeb() throws Exception {
-        // le formulaire est public
         mockMvc.perform(get("/inscription"))
                 .andExpect(status().isOk());
 
-        // la soumission crée l'utilisateur et redirige vers l'accueil
         mockMvc.perform(post("/inscription")
                         .param("email", "web@test.fr")
                         .param("pseudo", "web")
@@ -87,7 +79,6 @@ class PageControllerTest {
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/"));
 
-        // un email déjà utilisé redirige vers le formulaire avec une erreur
         mockMvc.perform(post("/inscription")
                         .param("email", "web@test.fr")
                         .param("pseudo", "web2")
@@ -101,7 +92,6 @@ class PageControllerTest {
         Utilisateur alice = creeUtilisateur("alice@test.fr", "alice");
         Utilisateur bob = creeUtilisateur("bob@test.fr", "bob");
 
-        // publication d'une annonce via le formulaire web
         mockMvc.perform(post("/publier").with(httpBasic("bob@test.fr", "motdepasse"))
                         .param("titre", "Table basse")
                         .param("description", "Bon état")
@@ -115,25 +105,21 @@ class PageControllerTest {
                 .filter(annonce -> "Table basse".equals(annonce.getTitre())).toList()
                 .get(0).getId();
 
-        // mise en favori depuis la page de détail
         mockMvc.perform(post("/annonce/{id}/favori", id)
                         .with(httpBasic("bob@test.fr", "motdepasse")))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/annonce/" + id));
 
-        // la page "mes favoris" affiche l'annonce
         mockMvc.perform(get("/mes-favoris").with(httpBasic("bob@test.fr", "motdepasse")))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Table basse")));
 
-        // message au donneur depuis la page de détail
         mockMvc.perform(post("/annonce/{id}/message", id)
                         .with(httpBasic("alice@test.fr", "motdepasse"))
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                         .param("contenu", "Bonjour, je suis interesse"))
                 .andExpect(status().is3xxRedirection());
 
-        // la page "mes messages" liste les échanges
         mockMvc.perform(get("/mes-messages").with(httpBasic("alice@test.fr", "motdepasse")))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers
@@ -159,9 +145,6 @@ class PageControllerTest {
         Utilisateur alice = creeUtilisateur("cache@test.fr", "cache");
         creeAnnonce(alice, "Commode ancienne");
 
-        // le navigateur renvoie des identifiants invalides (restés en cache
-        // après un changement de compte) : les pages publiques restent
-        // consultables, sinon la boîte de connexion s'affiche en boucle
         mockMvc.perform(get("/").with(httpBasic("cache@test.fr", "mauvaismdp")))
                 .andExpect(status().isOk());
         mockMvc.perform(get("/inscription").with(httpBasic("cache@test.fr", "mauvaismdp")))
@@ -172,7 +155,6 @@ class PageControllerTest {
 
     @Test
     void navigationMasqueePourVisiteurNonConnecte() throws Exception {
-        // visiteur anonyme : liens réservés masqués, inscription proposée
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.not(
@@ -180,7 +162,6 @@ class PageControllerTest {
                 .andExpect(content().string(org.hamcrest.Matchers
                         .containsString("/inscription")));
 
-        // utilisateur connecté : les liens de l'espace personnel apparaissent
         creeUtilisateur("nav@test.fr", "nav");
         mockMvc.perform(get("/").with(httpBasic("nav@test.fr", "motdepasse")))
                 .andExpect(status().isOk())

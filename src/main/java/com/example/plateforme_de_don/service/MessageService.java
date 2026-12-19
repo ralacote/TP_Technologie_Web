@@ -26,7 +26,6 @@ public class MessageService {
         this.utilisateurs = utilisateurs;
     }
 
-    /** Envoie un message à propos d'une annonce. */
     public Message envoie(Utilisateur expediteur, MessageInput input) {
         Annonce annonce = annonces.findById(input.annonceId())
                 .orElseThrow(() -> new NotFoundException(
@@ -50,8 +49,6 @@ public class MessageService {
         return messages.findByExpediteurIdOrderByDateEnvoiDesc(utilisateur.getId());
     }
 
-    /** Conversation sur une annonce : visible par le donneur et par les
-     *  participants des messages (expediteur/destinataire). */
     public List<Message> conversation(Utilisateur utilisateur, Long annonceId) {
         Annonce annonce = annonces.findById(annonceId)
                 .orElseThrow(() -> new NotFoundException(
@@ -67,7 +64,6 @@ public class MessageService {
                 || annonce.getDonneur().getId().equals(utilisateur.getId());
     }
 
-    /** Marque un message comme lu (réservé au destinataire). */
     public Message marqueLu(Utilisateur utilisateur, Long id) {
         Message message = messages.findById(id)
                 .orElseThrow(() -> new NotFoundException("Message " + id + " introuvable"));

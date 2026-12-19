@@ -65,7 +65,6 @@ class LotControllerTest {
         Long velo = creeAnnonce(alice, "Vélo");
         Long table = creeAnnonce(alice, "Table");
 
-        // POST -> 201 avec les annonces regroupées
         MvcResult creation = mockMvc.perform(post("/lots")
                         .with(httpBasic("alice@test.fr", "motdepasse"))
                         .contentType(MediaType.APPLICATION_JSON)
@@ -79,7 +78,6 @@ class LotControllerTest {
         String location = creation.getResponse().getHeader("Location");
         Long lotId = Long.valueOf(location.substring(location.lastIndexOf('/') + 1));
 
-        // GET liste puis détail
         mockMvc.perform(get("/lots").with(httpBasic("alice@test.fr", "motdepasse")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$._embedded.lots[0].nom").value("Lot déménagement"));
@@ -87,7 +85,6 @@ class LotControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.annonces.length()").value(2));
 
-        // DELETE -> 204 puis GET -> 404
         mockMvc.perform(delete("/lots/{id}", lotId).with(httpBasic("alice@test.fr", "motdepasse")))
                 .andExpect(status().isNoContent());
         mockMvc.perform(get("/lots/{id}", lotId).with(httpBasic("alice@test.fr", "motdepasse")))

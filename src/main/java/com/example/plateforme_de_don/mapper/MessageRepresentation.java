@@ -9,9 +9,6 @@ import org.springframework.hateoas.server.RepresentationModelAssembler;
 import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.stereotype.Component;
 
-/**
- * Construit la représentation hypermédia d'un message (lien vers l'annonce).
- */
 @Component
 public class MessageRepresentation
         implements RepresentationModelAssembler<Message, EntityModel<MessageDto>> {

@@ -50,7 +50,6 @@ class RechercheControllerTest {
     void cycleDeVieDUneRechercheSauvegardee() throws Exception {
         creeUtilisateur("alice@test.fr", "alice");
 
-        // POST -> 201
         MvcResult creation = mockMvc.perform(post("/recherches")
                         .with(httpBasic("alice@test.fr", "motdepasse"))
                         .contentType(MediaType.APPLICATION_JSON)
@@ -65,7 +64,6 @@ class RechercheControllerTest {
         String location = creation.getResponse().getHeader("Location");
         Long id = Long.valueOf(location.substring(location.lastIndexOf('/') + 1));
 
-        // GET liste puis détail
         mockMvc.perform(get("/recherches").with(httpBasic("alice@test.fr", "motdepasse")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$._embedded.recherches[0].nom").value("Vélos à Lyon"));
@@ -73,13 +71,11 @@ class RechercheControllerTest {
                         .with(httpBasic("alice@test.fr", "motdepasse")))
                 .andExpect(status().isOk());
 
-        // GET resultats -> 200 (aucune annonce, page vide)
         mockMvc.perform(get("/recherches/{id}/resultats", id)
                         .with(httpBasic("alice@test.fr", "motdepasse")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.page.totalElements").value(0));
 
-        // DELETE -> 204 puis GET -> 404
         mockMvc.perform(delete("/recherches/{id}", id)
                         .with(httpBasic("alice@test.fr", "motdepasse")))
                 .andExpect(status().isNoContent());
@@ -103,11 +99,9 @@ class RechercheControllerTest {
         String location = creation.getResponse().getHeader("Location");
         Long id = Long.valueOf(location.substring(location.lastIndexOf('/') + 1));
 
-        // bob ne peut pas consulter la recherche d'alice
         mockMvc.perform(get("/recherches/{id}", id).with(httpBasic("bob@test.fr", "motdepasse")))
                 .andExpect(status().isForbidden());
 
-        // ni ses résultats
         mockMvc.perform(get("/recherches/{id}/resultats", id)
                         .with(httpBasic("bob@test.fr", "motdepasse")))
                 .andExpect(status().isForbidden());
