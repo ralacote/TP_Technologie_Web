@@ -4,6 +4,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -141,6 +142,22 @@ class PageControllerTest {
     }
 
     @Test
+    void connexionDepuisLaPageDediee() throws Exception {
+        // Sans authentification, la page renvoie un défi HTTP Basic qui déclenche
+        // la popup du navigateur.
+        mockMvc.perform(get("/connexion"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(header().string("WWW-Authenticate",
+                        org.hamcrest.Matchers.containsString("Basic")));
+
+        // Une fois identifié, la requête rejouée est redirigée vers l'accueil.
+        creeUtilisateur("connex@test.fr", "connex");
+        mockMvc.perform(get("/connexion").with(httpBasic("connex@test.fr", "motdepasse")))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/"));
+    }
+
+    @Test
     void identifiantsInvalidesNinterdisentPasLesPagesPubliques() throws Exception {
         Utilisateur alice = creeUtilisateur("cache@test.fr", "cache");
         creeAnnonce(alice, "Commode ancienne");
@@ -159,6 +176,8 @@ class PageControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.not(
                         org.hamcrest.Matchers.containsString("/publier"))))
+                .andExpect(content().string(org.hamcrest.Matchers
+                        .containsString("/connexion")))
                 .andExpect(content().string(org.hamcrest.Matchers
                         .containsString("/inscription")));
 

@@ -132,6 +132,14 @@ public class PageController {
         return "redirect:/annonce/" + annonce.getId();
     }
 
+    // Page de connexion : volontairement protégée par la sécurité. Son accès sans
+    // authentification renvoie un défi 401 et déclenche la popup HTTP Basic du
+    // navigateur ; une fois identifié, la requête est rejouée et aboutit ici.
+    @GetMapping("/connexion")
+    public String connexion() {
+        return "redirect:/";
+    }
+
     @GetMapping("/inscription")
     public String formulaireInscription() {
         return "inscription";

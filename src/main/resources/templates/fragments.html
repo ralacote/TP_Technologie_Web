@@ -15,6 +15,7 @@
         <a th:href="@{/mes-recherches}">Mes recherches</a>
         <a th:href="@{/mes-messages}">Mes messages</a>
     </span>
+    <a th:unless="${authentifie}" th:href="@{/connexion}">Connexion</a>
     <a th:unless="${authentifie}" th:href="@{/inscription}">Inscription</a>
 </nav>
 </body>
